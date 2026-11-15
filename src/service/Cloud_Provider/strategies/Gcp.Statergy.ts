@@ -1,18 +1,32 @@
-import type { CloudProviderStrategy, Deployment_update_Input, Deployment_updateResult, DeploymentInput, DeploymentResult } from "./CloudProviderStrategy.js";
+import type {
+    CloudProviderStrategy,
+    Deployment_update_Input,
+    Deployment_updateResult,
+    DeploymentInput,
+    DeploymentResult
+} from "./CloudProviderStrategy.js";
+import { GCPDeploymentService } from "../../GCPDeploymentService/GCPDeploymentService.js";
 
-export class GCPDeploymentStrategy
-    implements CloudProviderStrategy {
+export class GCPDeploymentStrategy implements CloudProviderStrategy {
+    private gcpDeployment: GCPDeploymentService;
+
+    constructor(gcpDeploymentService?: GCPDeploymentService) {
+        this.gcpDeployment = gcpDeploymentService || new GCPDeploymentService();
+    }
 
     async deploy(input: DeploymentInput): Promise<DeploymentResult> {
-        throw new Error("GCP deployment not implemented");
+        return await this.gcpDeployment.deploy(input);
     }
 
-    async update(input: Deployment_update_Input):Promise<Deployment_updateResult> { 
-         throw new Error("GCP deployment not implemented");
+    async update(input: Deployment_update_Input): Promise<Deployment_updateResult> {
+        return await this.gcpDeployment.update(input);
     }
-    async delete(id: number) { }
 
-    async getStatus(id: number) {
-        return "NOT_IMPLEMENTED";
+    async delete(id: number): Promise<void> {
+        return await this.gcpDeployment.delete(id);
+    }
+
+    async getStatus(id: number): Promise<string> {
+        return await this.gcpDeployment.getStatus(id);
     }
 }   

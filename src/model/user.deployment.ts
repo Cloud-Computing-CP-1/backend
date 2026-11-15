@@ -1,10 +1,43 @@
 import pool from "../config/postgresDb.js";
 
-export const CreateDeploymentInstance = async (
-    data: any
-) => {
+export interface CreateDeploymentInstanceInput {
+    project_id: string | number | (string | number)[] | undefined;
+    image_id: string | number;
+    cloud_provider: string;
+    region: string;
+    provider_service?: string | null;
+    status: string;
+    hostname?: string | null;
+    deployment_url?: string | null;
+    provider_resource_id?: string | null;
+    provider_metadata?: Record<string, any>;
+}
 
-    const result = await pool.query(
+export interface DeploymentInstanceRecord {
+    id: string;
+    project_id: string;
+    image_id: string;
+    cloud_provider: string;
+    region: string;
+    provider_service: string | null;
+    status: string;
+    hostname: string | null;
+    deployment_url: string | null;
+    provider_resource_id: string | null;
+    provider_metadata: Record<string, any>;
+    created_at: Date;
+    updated_at: Date;
+}
+
+export const CreateDeploymentInstance = async (
+    data: CreateDeploymentInstanceInput
+): Promise<string> => {
+    const projectId = Array.isArray(data.project_id) ? data.project_id[0] : data.project_id;
+    if (!projectId) {
+        throw new Error("project_id is required to create a deployment instance");
+    }
+
+    const result = await pool.query<{ id: string }>(
         `
         INSERT INTO deployment_instances (
             project_id,
@@ -19,45 +52,52 @@ export const CreateDeploymentInstance = async (
             provider_metadata
         )
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
-        RETURNING  id
+        RETURNING id
         `,
         [
-            data.project_id,
+            projectId,
             data.image_id,
             data.cloud_provider,
             data.region,
-            data.provider_service,
+            data.provider_service ?? null,
             data.status,
-            data.hostname,
-            data.deployment_url,
-            data.provider_resource_id,
-            JSON.stringify(data.provider_metadata)
+            data.hostname ?? null,
+            data.deployment_url ?? null,
+            data.provider_resource_id ?? null,
+            JSON.stringify(data.provider_metadata ?? {})
         ]
     );
 
+    if (!result.rows[0]?.id) {
+        throw new Error("Failed to create deployment instance: no ID returned from database");
+    }
+
+    return String(result.rows[0].id);
+};
+
+export const get_all_deployment_instace = async (id: string | string[] | undefined): Promise<DeploymentInstanceRecord[]> => {
+    const pid = Array.isArray(id) ? id[0] : id;
+    const result = await pool.query<DeploymentInstanceRecord>(
+        `select * from deployment_instances where project_id=$1 ORDER BY id DESC`, [pid]
+    );
+    return result.rows;
+};
+
+export const get_all_deployment_instace_AWS = async (id: string | string[] | undefined, provider_name: string): Promise<DeploymentInstanceRecord | undefined> => {
+    const pid = Array.isArray(id) ? id[0] : id;
+    const result = await pool.query<DeploymentInstanceRecord>(
+        `select * from deployment_instances where project_id=$1 and cloud_provider=$2 ORDER BY id DESC LIMIT 1`, [pid, provider_name]
+    );
     return result.rows[0];
 };
 
-export const get_all_deployment_instace = async (id: string | string[] | undefined) => {
-    const result = await pool.query(
-        `select * from deployment_instances where project_id=$1`, [id]
-    )
-    return result.rows
-}
-export const get_all_deployment_instace_AWS = async (id: string | string[] | undefined, provider_name: string) => {
-    const result = await pool.query(
-        `select * from deployment_instances where project_id=$1 and cloud_provider=$2 `, [id, provider_name]
-    )
-    return result.rows[0]
-}
-
 export const update_Deployment_instance = async (
-    id: string,
+    id: string | number,
     taskDefinition: string | undefined,
     serviceArn: string | undefined,
-    imageId: number
-) => {
-    const result = await pool.query(
+    imageId: number | string
+): Promise<DeploymentInstanceRecord | undefined> => {
+    const result = await pool.query<DeploymentInstanceRecord>(
         `
         UPDATE deployment_instances
         SET

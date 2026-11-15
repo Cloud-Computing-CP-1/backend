@@ -25,7 +25,7 @@ const CorsOption = {
     optionsSuccessStatus: 200
 }
 app.use(cors(CorsOption));
-app.use(RateLimitter)
+// app.use(RateLimitter)
 app.get("/heath", (req, res) => {
     res.send('My Application is Working')
 })

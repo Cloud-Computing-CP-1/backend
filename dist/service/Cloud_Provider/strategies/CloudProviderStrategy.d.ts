@@ -28,11 +28,13 @@ export interface DeploymentResult {
         ruleArn?: string;
         serviceName?: string;
         serviceArn?: string;
+        [key: string]: any;
     };
 }
 export interface Deployment_updateResult {
     taskDefinition?: string;
     serviceArn?: string;
+    [key: string]: any;
 }
 export interface CloudProviderStrategy {
     deploy(input: DeploymentInput): Promise<DeploymentResult>;

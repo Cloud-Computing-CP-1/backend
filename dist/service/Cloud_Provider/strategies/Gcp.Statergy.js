@@ -1,13 +1,20 @@
+import { GCPDeploymentService } from "../../GCPDeploymentService/GCPDeploymentService.js";
 export class GCPDeploymentStrategy {
+    gcpDeployment;
+    constructor(gcpDeploymentService) {
+        this.gcpDeployment = gcpDeploymentService || new GCPDeploymentService();
+    }
     async deploy(input) {
-        throw new Error("GCP deployment not implemented");
+        return await this.gcpDeployment.deploy(input);
     }
     async update(input) {
-        throw new Error("GCP deployment not implemented");
+        return await this.gcpDeployment.update(input);
     }
-    async delete(id) { }
+    async delete(id) {
+        return await this.gcpDeployment.delete(id);
+    }
     async getStatus(id) {
-        return "NOT_IMPLEMENTED";
+        return await this.gcpDeployment.getStatus(id);
     }
 }
 //# sourceMappingURL=Gcp.Statergy.js.map

@@ -10,7 +10,7 @@ import { ReceiveMessageCommand, DeleteMessageBatchCommand } from "@aws-sdk/clien
 import { sqs } from "../index.js";
 import type { BuildMessage } from "../types/BuildMessage.js";
 export const api = axiosInstance.create({
-    baseURL: "https://image-building-microservice-hanr.vercel.app",
+    baseURL: "https://image-building-microservice-righ.vercel.app",
 })
 export const imageBuildStatus = async (req: Request, res: Response) => {
     try {

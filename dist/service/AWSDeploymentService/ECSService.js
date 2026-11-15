@@ -1,4 +1,4 @@
-import { RegisterTaskDefinitionCommand, CreateServiceCommand, UpdateClusterCommand, UpdateServiceCommand } from "@aws-sdk/client-ecs";
+import { RegisterTaskDefinitionCommand, CreateServiceCommand, UpdateClusterCommand, UpdateServiceCommand, DescribeServicesCommand } from "@aws-sdk/client-ecs";
 import { ecsClient } from "../../AWS/ECSClient.js";
 export class ECSService {
     async registerTaskDefinition(input) {
@@ -35,7 +35,31 @@ export class ECSService {
         }
         return taskDefinitionArn;
     }
+    async getService(serviceName, cluster = process.env.AWS_ECS_CLUSTER || "deployforge-cluster") {
+        try {
+            const command = new DescribeServicesCommand({
+                cluster,
+                services: [serviceName]
+            });
+            const response = await ecsClient.send(command);
+            const service = response.services?.find(s => s.serviceName === serviceName && s.status !== "INACTIVE");
+            return service || null;
+        }
+        catch (error) {
+            console.warn(`Error checking existing ECS service ${serviceName}:`, error);
+            return null;
+        }
+    }
     async createService(input, TargetGroupArn, taskDefinitionArn) {
+        const cluster = process.env.AWS_ECS_CLUSTER || "deployforge-cluster";
+        const serviceName = `df-project-${input.project_id}-service`;
+        // Check whether service already exists before creating to prevent duplicate ECS services on retries
+        const existingService = await this.getService(serviceName, cluster);
+        if (existingService && existingService.serviceArn) {
+            console.log(`ECS Service ${serviceName} already exists (${existingService.status}). Reusing and updating existing service...`);
+            const { serviceArn } = await this.updateService(serviceName, taskDefinitionArn);
+            return { serviceArn: serviceArn || existingService.serviceArn, serviceName };
+        }
         const subnetIds = process.env.AWS_SUBNET_ID
             ?.split(",")
             .map(id => id.trim());
@@ -46,10 +70,9 @@ export class ECSService {
         if (!securityGroupId) {
             throw new Error("Fargate Security Group ID missing");
         }
-        const serviceName = `df-project-${input.project_id}-service`;
         const containerName = `df-project-${input.project_id}`;
         const command = new CreateServiceCommand({
-            cluster: "deployforge-cluster",
+            cluster,
             serviceName,
             taskDefinition: taskDefinitionArn,
             desiredCount: 1,
@@ -70,26 +93,39 @@ export class ECSService {
                 }
             ]
         });
-        const response = await ecsClient.send(command);
-        const serviceArn = response.service?.serviceArn;
-        if (!serviceArn) {
-            throw new Error("ECS Service ARN not returned");
+        try {
+            const response = await ecsClient.send(command);
+            const serviceArn = response.service?.serviceArn;
+            if (!serviceArn) {
+                throw new Error("ECS Service ARN not returned");
+            }
+            console.log("ECS Service created:", serviceArn);
+            return { serviceArn, serviceName };
         }
-        console.log("ECS Service created:", serviceArn);
-        return { serviceArn, serviceName };
+        catch (error) {
+            // If the service already exists due to race condition or retry, update existing
+            if (error.name === "InvalidParameterException" &&
+                (error.message?.includes("Creation of service was not idempotent") || error.message?.includes("already exists"))) {
+                console.log(`ECS Service ${serviceName} already existed during creation. Reusing and updating...`);
+                const { serviceArn } = await this.updateService(serviceName, taskDefinitionArn);
+                return { serviceArn, serviceName };
+            }
+            throw error;
+        }
     }
     async updateService(serviceName, taskDefinitionArn) {
+        const cluster = process.env.AWS_ECS_CLUSTER || "deployforge-cluster";
         const command = new UpdateServiceCommand({
-            cluster: "deployforge-cluster",
+            cluster,
             service: serviceName,
             taskDefinition: taskDefinitionArn,
             forceNewDeployment: true
         });
         const response = await ecsClient.send(command);
         const serviceArn = response.service?.serviceArn;
-        console.log(serviceArn);
+        console.log("Updated ECS service ARN:", serviceArn);
         if (!serviceArn) {
-            throw new Error("ECS Service ARN not returned");
+            throw new Error("ECS Service ARN not returned on update");
         }
         return { serviceArn };
     }

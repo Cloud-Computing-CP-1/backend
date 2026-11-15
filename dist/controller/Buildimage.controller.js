@@ -9,7 +9,7 @@ import { CreateImage, getimagesproject } from "../model/user.image.js";
 import { ReceiveMessageCommand, DeleteMessageBatchCommand } from "@aws-sdk/client-sqs";
 import { sqs } from "../index.js";
 export const api = axiosInstance.create({
-    baseURL: "https://image-building-microservice-hanr.vercel.app",
+    baseURL: "https://image-building-microservice-righ.vercel.app",
 });
 export const imageBuildStatus = async (req, res) => {
     try {

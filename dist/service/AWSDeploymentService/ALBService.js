@@ -1,5 +1,5 @@
 import { elbv2Client } from "../../AWS/ECSClient.js";
-import { ElasticLoadBalancingV2Client, CreateTargetGroupCommand, CreateRuleCommand } from "@aws-sdk/client-elastic-load-balancing-v2";
+import { ElasticLoadBalancingV2Client, CreateTargetGroupCommand, CreateRuleCommand, DescribeTargetGroupsCommand, DescribeRulesCommand } from "@aws-sdk/client-elastic-load-balancing-v2";
 export class ALBService {
     async createTargetGroup(input) {
         const vpcId = process.env.AWS_VPC_ID;
@@ -26,19 +26,37 @@ export class ALBService {
                 HttpCode: "200-399",
             },
         });
-        const response = await elbv2Client.send(command);
-        const targetGroupArn = response.TargetGroups?.[0]?.TargetGroupArn;
-        if (!targetGroupArn) {
-            throw new Error("AWS did not return Target Group ARN");
+        try {
+            const response = await elbv2Client.send(command);
+            const targetGroupArn = response.TargetGroups?.[0]?.TargetGroupArn;
+            if (!targetGroupArn) {
+                throw new Error("AWS did not return Target Group ARN");
+            }
+            return targetGroupArn;
         }
-        return targetGroupArn;
+        catch (error) {
+            if (error.name === "DuplicateTargetGroupNameException" ||
+                error.name === "TargetGroupAlreadyExistsException" ||
+                error.message?.includes("already exists")) {
+                console.log(`Target group ${targetGroupName} already exists. Reusing existing ARN...`);
+                const describeCmd = new DescribeTargetGroupsCommand({
+                    Names: [targetGroupName]
+                });
+                const describeRes = await elbv2Client.send(describeCmd);
+                const existingArn = describeRes.TargetGroups?.[0]?.TargetGroupArn;
+                if (existingArn) {
+                    return existingArn;
+                }
+            }
+            throw error;
+        }
     }
     async createListenerRule(projectId, projectSlug, targetGroupArn) {
         const listenerArn = process.env.AWS_ALB_LISTENER_ARN;
         if (!listenerArn) {
             throw new Error("AWS_ALB_LISTENER_ARN is not configured");
         }
-        const hostname = `${projectSlug}.deployforge.site`;
+        const hostname = `${projectSlug}.deployforge.online`;
         if (!projectId) {
             throw new Error("project_idrequired");
         }
@@ -61,17 +79,39 @@ export class ALBService {
                 },
             ],
         });
-        const response = await elbv2Client.send(command);
-        const ruleArn = response.Rules?.[0]?.RuleArn;
-        if (!ruleArn) {
-            throw new Error("AWS did not return Listener Rule ARN");
+        try {
+            const response = await elbv2Client.send(command);
+            const ruleArn = response.Rules?.[0]?.RuleArn;
+            if (!ruleArn) {
+                throw new Error("AWS did not return Listener Rule ARN");
+            }
+            const deploymentUrl = `https://${hostname}`;
+            return {
+                ruleArn,
+                hostname,
+                deploymentUrl,
+            };
         }
-        const deploymentUrl = `https://${hostname}`;
-        return {
-            ruleArn,
-            hostname,
-            deploymentUrl,
-        };
+        catch (error) {
+            if (error.name === "PriorityInUseException" ||
+                error.message?.includes("Priority") ||
+                error.message?.includes("already in use")) {
+                console.log(`Listener rule priority ${priority} already in use. Checking existing rules...`);
+                const describeRulesCmd = new DescribeRulesCommand({
+                    ListenerArn: listenerArn
+                });
+                const rulesRes = await elbv2Client.send(describeRulesCmd);
+                const existingRule = rulesRes.Rules?.find(r => r.Priority === String(priority));
+                if (existingRule?.RuleArn) {
+                    return {
+                        ruleArn: existingRule.RuleArn,
+                        hostname,
+                        deploymentUrl: `https://${hostname}`,
+                    };
+                }
+            }
+            throw error;
+        }
     }
     async deleteTargetGroup() { }
 }

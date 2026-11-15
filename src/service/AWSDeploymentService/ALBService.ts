@@ -3,7 +3,9 @@ import type { DeploymentInput } from "../Cloud_Provider/strategies/CloudProvider
 import {
     ElasticLoadBalancingV2Client,
     CreateTargetGroupCommand,
-    CreateRuleCommand
+    CreateRuleCommand,
+    DescribeTargetGroupsCommand,
+    DescribeRulesCommand
 } from "@aws-sdk/client-elastic-load-balancing-v2";
 export class ALBService {
 
@@ -51,19 +53,38 @@ export class ALBService {
             },
         });
 
-        const response =
-            await elbv2Client.send(command);
+        try {
+            const response =
+                await elbv2Client.send(command);
 
-        const targetGroupArn =
-            response.TargetGroups?.[0]?.TargetGroupArn;
+            const targetGroupArn =
+                response.TargetGroups?.[0]?.TargetGroupArn;
 
-        if (!targetGroupArn) {
-            throw new Error(
-                "AWS did not return Target Group ARN"
-            );
+            if (!targetGroupArn) {
+                throw new Error(
+                    "AWS did not return Target Group ARN"
+                );
+            }
+
+            return targetGroupArn;
+        } catch (error: any) {
+            if (
+                error.name === "DuplicateTargetGroupNameException" ||
+                error.name === "TargetGroupAlreadyExistsException" ||
+                error.message?.includes("already exists")
+            ) {
+                console.log(`Target group ${targetGroupName} already exists. Reusing existing ARN...`);
+                const describeCmd = new DescribeTargetGroupsCommand({
+                    Names: [targetGroupName]
+                });
+                const describeRes = await elbv2Client.send(describeCmd);
+                const existingArn = describeRes.TargetGroups?.[0]?.TargetGroupArn;
+                if (existingArn) {
+                    return existingArn;
+                }
+            }
+            throw error;
         }
-
-        return targetGroupArn;
     }
 
 
@@ -86,7 +107,7 @@ export class ALBService {
             );
         }
         const hostname =
-            `${projectSlug}.deployforge.site`;
+            `${projectSlug}.deployforge.online`;
 
       
         if (!projectId) {
@@ -119,24 +140,47 @@ export class ALBService {
             ],
         });
 
-        const response =
-            await elbv2Client.send(command);
+        try {
+            const response =
+                await elbv2Client.send(command);
 
-        const ruleArn =
-            response.Rules?.[0]?.RuleArn;
+            const ruleArn =
+                response.Rules?.[0]?.RuleArn;
 
-        if (!ruleArn) {
-            throw new Error(
-                "AWS did not return Listener Rule ARN"
-            );
+            if (!ruleArn) {
+                throw new Error(
+                    "AWS did not return Listener Rule ARN"
+                );
+            }
+            const deploymentUrl =
+                `https://${hostname}`;
+            return {
+                ruleArn,
+                hostname,
+                deploymentUrl,
+            };
+        } catch (error: any) {
+            if (
+                error.name === "PriorityInUseException" ||
+                error.message?.includes("Priority") ||
+                error.message?.includes("already in use")
+            ) {
+                console.log(`Listener rule priority ${priority} already in use. Checking existing rules...`);
+                const describeRulesCmd = new DescribeRulesCommand({
+                    ListenerArn: listenerArn
+                });
+                const rulesRes = await elbv2Client.send(describeRulesCmd);
+                const existingRule = rulesRes.Rules?.find(r => r.Priority === String(priority));
+                if (existingRule?.RuleArn) {
+                    return {
+                        ruleArn: existingRule.RuleArn,
+                        hostname,
+                        deploymentUrl: `https://${hostname}`,
+                    };
+                }
+            }
+            throw error;
         }
-        const deploymentUrl =
-            `https://${hostname}`;
-        return {
-            ruleArn,
-            hostname,
-            deploymentUrl,
-        };
     }
 
     async deleteTargetGroup() { }

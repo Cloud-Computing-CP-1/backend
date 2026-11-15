@@ -29,27 +29,35 @@ export const DeployAppliation = async (req, res) => {
         };
         const result = await statergy.deploy(deploymentInput);
         const { status, deploymentUrl, hostname, providerResourceId, providerMetadata } = result;
+        const isGcp = providername.toUpperCase() === "GCP";
+        const region = isGcp
+            ? (process.env.GCP_REGION || "asia-south1")
+            : process.env.AWS_REGION;
+        const provider_service = isGcp ? "CLOUD_RUN" : "ECS_FARGATE";
         const deploymentData = {
             project_id: deploymentInput.project_id,
             image_id: image_id,
             cloud_provider: providername,
-            region: process.env.AWS_REGION,
-            provider_service: "ECS_FARGATE",
+            region,
+            provider_service,
             status,
             hostname: hostname ?? null,
             deployment_url: deploymentUrl ?? null,
             provider_resource_id: providerResourceId ?? null,
             provider_metadata: providerMetadata ?? {}
         };
-        await update_url(project_id, deploymentUrl, "RUNNING", providername);
         const deployment_instance_id = await CreateDeploymentInstance(deploymentData);
-        await create_deployment_history(deployment_instance_id, project_id, image_id, providername, providerMetadata?.taskDefinition);
-        await Update_deployement_history(deployment_instance_id, providerMetadata?.taskDefinition);
+        const resourceIdentifier = isGcp
+            ? (providerMetadata?.cloudRunService || providerResourceId || "CLOUD_RUN")
+            : (providerMetadata?.taskDefinition || "");
+        await create_deployment_history(deployment_instance_id, project_id, image_id, providername, resourceIdentifier);
+        await Update_deployement_history(deployment_instance_id, resourceIdentifier);
+        await update_url(project_id, deploymentUrl, "RUNNING", providername);
         return SucessMessage(res, 200, "Appliation Deployed Succesfully", result);
     }
     catch (error) {
-        console.log(error);
-        return ErrorMessage(res, 503, "Service is UNAvaible");
+        console.error("Deployment failed:", error);
+        return ErrorMessage(res, 500, error instanceof Error ? error.message : "Service is Unavailable");
     }
 };
 export const get_all_deployment_instaces = async (req, res) => {
