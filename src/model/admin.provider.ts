@@ -9,7 +9,8 @@ export const getAllCloude_Provider = async () => {
 export const stop_Provider_db = async (id: string | undefined | string[], is_enable: boolean) => {
     const result = await pool.query(
         ` update cloud_providers
-        set is_enabled=$2 where id=$1`,
+        set is_enabled=$2 where id=$1
+        RETURNING *`,
         [id, is_enable]
     )
     return result.rows

@@ -5,7 +5,8 @@ export const getAllCloude_Provider = async () => {
 };
 export const stop_Provider_db = async (id, is_enable) => {
     const result = await pool.query(` update cloud_providers
-        set is_enabled=$2 where id=$1`, [id, is_enable]);
+        set is_enabled=$2 where id=$1
+        RETURNING *`, [id, is_enable]);
     return result.rows;
 };
 //# sourceMappingURL=admin.provider.js.map
