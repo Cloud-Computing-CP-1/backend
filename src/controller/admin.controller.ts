@@ -37,12 +37,13 @@ export const is_stop_start_Providers = async (req: Request, res: Response) => {
     // If disabled (switched OFF), trigger multi-cloud failover pipeline
     if (!isEnabledBool) {
       const providerName = allCloud_provider_data?.[0]?.provider_name;
-      const migrationResult = await DeploymentMigeation.HeathCheck_Of_Clouds(providerName);
+      const force = Boolean(req.body?.force === true || req.body?.force === "true");
+      const migrationResult = await DeploymentMigeation.HeathCheck_Of_Clouds(providerName, { force });
 
       return SucessMessage(
         res,
         200,
-        "Provider disabled and failover migration pipeline executed",
+        migrationResult.message,
         {
           provider: allCloud_provider_data,
           migration: migrationResult,

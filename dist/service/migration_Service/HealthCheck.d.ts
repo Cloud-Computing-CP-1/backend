@@ -28,4 +28,15 @@ export declare function checkAllCloudsHealth(dbProviders?: Array<{
     provider_name: string;
     is_enabled: boolean;
 }>): Promise<Record<string, ProviderHealthResult>>;
+/**
+ * Verifies whether a cloud provider's infrastructure is ACTUALLY dead or alive,
+ * independent of whether it is toggled on/off in the database.
+ */
+export declare function isCloudReallyDead(providerName: string): Promise<{
+    isDead: boolean;
+    status: CloudProviderStatus;
+    reason: string;
+    clusterStatus?: string | undefined;
+    details?: Record<string, any> | undefined;
+}>;
 //# sourceMappingURL=HealthCheck.d.ts.map

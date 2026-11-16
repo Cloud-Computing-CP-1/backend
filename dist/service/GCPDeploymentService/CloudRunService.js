@@ -79,6 +79,52 @@ export class CloudRunService {
         };
         const existingService = await this.getService(serviceId);
         let deployedService;
+        const executeWithImageRetry = async (operationType, initialPayload, retries = 3, delayMs = 12000) => {
+            let currentOpType = operationType;
+            let currentPayload = initialPayload;
+            for (let attempt = 1; attempt <= retries + 1; attempt++) {
+                try {
+                    let op;
+                    if (currentOpType === "create") {
+                        const [createOp] = await servicesClient.createService({
+                            parent,
+                            serviceId,
+                            service: currentPayload
+                        });
+                        op = createOp;
+                    }
+                    else {
+                        const [updateOp] = await servicesClient.updateService({
+                            service: currentPayload
+                        });
+                        op = updateOp;
+                    }
+                    const [res] = await op.promise();
+                    return res;
+                }
+                catch (err) {
+                    const isImageLookupDelay = err?.message?.includes("mirror.gcr.io") || err?.message?.includes("not found");
+                    if (isImageLookupDelay && attempt <= retries) {
+                        console.warn(`[CloudRun] Docker Hub image propagation in progress (attempt ${attempt}/${retries + 1}). Waiting ${delayMs / 1000}s for mirror.gcr.io cache sync...`);
+                        await new Promise(resolve => setTimeout(resolve, delayMs));
+                        // If createService failed on image pull, the service resource already exists in GCP in failed state.
+                        // Switch to updateService for subsequent retry attempts to avoid ALREADY_EXISTS error.
+                        if (currentOpType === "create") {
+                            console.log(`[CloudRun] Switching to updateService for retry attempt ${attempt + 1}...`);
+                            currentOpType = "update";
+                            currentPayload = {
+                                name,
+                                template: currentPayload.template,
+                                ingress: currentPayload.ingress
+                            };
+                        }
+                    }
+                    else {
+                        throw err;
+                    }
+                }
+            }
+        };
         if (existingService) {
             const isFailedInitial = !existingService.latestReadyRevision &&
                 existingService.terminalCondition?.state === "CONDITION_FAILED";
@@ -96,13 +142,7 @@ export class CloudRunService {
                     template,
                     ingress: ingress
                 };
-                const [operation] = await servicesClient.createService({
-                    parent,
-                    serviceId,
-                    service: createPayload
-                });
-                const [result] = await operation.promise();
-                deployedService = result;
+                deployedService = await executeWithImageRetry("create", createPayload);
             }
             else {
                 console.log(`Cloud Run service ${serviceId} already exists. Updating existing service...`);
@@ -111,11 +151,7 @@ export class CloudRunService {
                     template,
                     ingress: ingress
                 };
-                const [operation] = await servicesClient.updateService({
-                    service: updatePayload
-                });
-                const [result] = await operation.promise();
-                deployedService = result;
+                deployedService = await executeWithImageRetry("update", updatePayload);
             }
         }
         else {
@@ -124,13 +160,7 @@ export class CloudRunService {
                 template,
                 ingress: ingress
             };
-            const [operation] = await servicesClient.createService({
-                parent,
-                serviceId,
-                service: createPayload
-            });
-            const [result] = await operation.promise();
-            deployedService = result;
+            deployedService = await executeWithImageRetry("create", createPayload);
         }
         // Configure Cloud Run invocation permissions for the load balancer architecture
         try {

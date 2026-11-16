@@ -6,7 +6,7 @@ import { create_deployment_history } from "../../model/project.history.js";
 import { CreateDeploymentInstance } from "../../model/user.deployment.js";
 import { getProjectEnv, update_status, update_url, } from "../../model/users.projects.js";
 import { Clud_Provider_Factory_ } from "../Cloud_Provider/factory/CloudProviderFactory.js";
-import { checkAllCloudsHealth, } from "./HealthCheck.js";
+import { checkAllCloudsHealth, isCloudReallyDead, } from "./HealthCheck.js";
 // In-memory active migration locks preventing concurrent duplicate failovers for the same project
 const activeMigrationLocks = new Set();
 export function isProjectLocked(projectId) {
@@ -182,8 +182,8 @@ export class DeploymentMigeation {
      * Health-checks all clouds, validates affected projects, and publishes eligible projects to SQS.
      * Triggered when an administrator switches OFF a cloud provider or on outage detection.
      */
-    static async HeathCheck_Of_Clouds(disabledProviderName) {
-        console.log(`[Migration] Starting cloud health checks and failover evaluation... (disabledProvider: ${disabledProviderName || "auto"})`);
+    static async HeathCheck_Of_Clouds(disabledProviderName, options) {
+        console.log(`[Migration] Starting cloud health checks and failover evaluation... (disabledProvider: ${disabledProviderName || "auto"}, force: ${Boolean(options?.force)})`);
         // 1. Retrieve all cloud-provider statuses from PostgreSQL
         const dbProviders = await getAllCloude_Provider();
         const healthSummary = await checkAllCloudsHealth(dbProviders);
@@ -213,7 +213,22 @@ export class DeploymentMigeation {
                 skippedProjects: [],
             };
         }
-        // 3. Identify enabled and healthy alternative providers
+        // 3. Verify whether the cloud infrastructure is ACTUALLY DEAD
+        const physicalHealth = await isCloudReallyDead(affectedProvider);
+        console.log(`[Migration] Physical infrastructure check for ${affectedProvider}: isDead=${physicalHealth.isDead}, reason="${physicalHealth.reason}"`);
+        if (!options?.force && !physicalHealth.isDead) {
+            console.log(`[Migration] Cloud ${affectedProvider} is physically ALIVE and HEALTHY (${physicalHealth.reason}). Skipping failover because the cloud is not dead.`);
+            return {
+                success: true,
+                message: `Cloud ${affectedProvider} status updated in DB, but live infrastructure is still HEALTHY (${physicalHealth.reason}). Failover was NOT triggered because the cloud is not dead. Set force: true to evacuate healthy clusters.`,
+                disabledProvider: affectedProvider,
+                healthSummary,
+                totalAffectedProjects: 0,
+                enqueuedProjects: [],
+                skippedProjects: [],
+            };
+        }
+        // 4. Identify enabled and healthy alternative providers
         const candidateProviders = Object.entries(healthSummary).filter(([name, info]) => {
             return name.toUpperCase() !== affectedProvider && info.enabled && info.status === "HEALTHY";
         });

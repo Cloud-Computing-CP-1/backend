@@ -64,7 +64,9 @@ export declare class DeploymentMigeation {
      * Health-checks all clouds, validates affected projects, and publishes eligible projects to SQS.
      * Triggered when an administrator switches OFF a cloud provider or on outage detection.
      */
-    static HeathCheck_Of_Clouds(disabledProviderName?: string): Promise<MigrationPlanResult>;
+    static HeathCheck_Of_Clouds(disabledProviderName?: string, options?: {
+        force?: boolean;
+    }): Promise<MigrationPlanResult>;
     /**
      * Validates project eligibility for migration.
      */

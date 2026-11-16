@@ -69,6 +69,9 @@ export class DockerHubSyncService {
             console.log(`[DockerHubSync] 3/3 Pushing to Docker Hub: ${cleanDockerHub}...`);
             await execAsync(`docker push ${cleanDockerHub}`);
             console.log(`[DockerHubSync] ✓ Successfully synced and pushed "${cleanDockerHub}" to Docker Hub!`);
+            // Wait 10s for Docker Hub global manifest replication so Google's mirror.gcr.io finds it immediately
+            console.log(`[DockerHubSync] Waiting 10s for Docker Hub CDN cache sync to mirror.gcr.io...`);
+            await new Promise((resolve) => setTimeout(resolve, 10000));
         }
         catch (syncError) {
             console.error(`[DockerHubSync] Auto-sync to Docker Hub failed:`, syncError.message || syncError);
