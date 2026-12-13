@@ -9,4 +9,8 @@ export const stop_Provider_db = async (id, is_enable) => {
         RETURNING *`, [id, is_enable]);
     return result.rows;
 };
+export const find_One_Provider_data = async (id) => {
+    const result = await pool.query(`SELECT * FROM cloud_providers WHERE id=$1`, [id]);
+    return result.rows[0];
+};
 //# sourceMappingURL=admin.provider.js.map

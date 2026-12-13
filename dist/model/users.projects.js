@@ -79,4 +79,14 @@ export const update_status = async (projectId, status) => {
         `, [status, projectId]);
     return result.rows[0];
 };
+export const fetch_All_project = async (provider_name) => {
+    try {
+        const result = await pool.query(`SELECT id FROM projects where Cloud_provider = $1`, [provider_name]);
+        return result.rows;
+    }
+    catch (error) {
+        console.log(error);
+        throw new Error("Database is not Availble");
+    }
+};
 //# sourceMappingURL=users.projects.js.map

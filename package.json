@@ -37,6 +37,7 @@
     "jsonwebtoken": "^9.0.3",
     "migrate": "^2.1.0",
     "octokit": "^5.0.5",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "winston": "^3.19.0"
   }
 }

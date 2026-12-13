@@ -14,6 +14,7 @@ import { deployemnetRouer } from "./routes/Depoy.route.js";
 import { adminRoute } from "./routes/admin.route.js";
 import { CronJob } from "cron"
 import { startQueueWorker } from "./workers/Deployment_Woker/Auto_Deployment.js";
+import { startMigrationWorker } from "./workers/Migration_worker/consurmer.js";
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -51,5 +52,8 @@ app.listen(PORT, () => {
     startQueueWorker().catch((Error) => {
         console.error("Worker stopped:", Error);
     })
+    startMigrationWorker().catch((error) => {
+        console.error("Migration Worker stopped:", error);
+    });
     job.start()
 })

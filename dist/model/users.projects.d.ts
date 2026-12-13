@@ -8,4 +8,5 @@ export declare const getProjectEnv: (project_id: string | string[] | undefined) 
 export declare const update_url: (project_id: string | string[] | undefined, url: string | undefined, status: string, providername: string) => Promise<void>;
 export declare const get_Projet_id_from_repo_id: (repo_id: number) => Promise<any>;
 export declare const update_status: (projectId: number, status: "PENDING" | "BUILDING" | "DEPLOYING" | "RUNNING" | "FAILED" | "STOPPED") => Promise<any>;
+export declare const fetch_All_project: (provider_name: string) => Promise<any[]>;
 //# sourceMappingURL=users.projects.d.ts.map

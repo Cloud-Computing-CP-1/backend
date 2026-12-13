@@ -15,3 +15,11 @@ export const stop_Provider_db = async (id: string | undefined | string[], is_ena
     )
     return result.rows
 }
+
+export const find_One_Provider_data = async(id:string | undefined | string[])=>{
+    const result = await pool.query(
+        `SELECT * FROM cloud_providers WHERE id=$1`,[id]
+    )
+    return result.rows[0]
+}
+

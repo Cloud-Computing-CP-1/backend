@@ -119,7 +119,7 @@ export const webhook = async (req, res) => {
             commitSha: payload.after
         };
         await sqs.send(new SendMessageCommand({
-            QueueUrl: process.env.AWS_QUEUE_URI,
+            QueueUrl: process.env.AWS_QUEUE_URI_2,
             MessageBody: JSON.stringify(message)
         }));
         return SucessMessage(res, 200, "Message pushed to _Queue_");

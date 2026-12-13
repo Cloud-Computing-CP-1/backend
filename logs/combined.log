@@ -1,0 +1,20 @@
+2026-12-13T13:16:51.838Z [[32minfo[39m]: Application started
+2026-12-13T13:16:51.841Z [[31merror[39m]: Database connection failed
+2026-12-13T13:16:52.830Z [[32minfo[39m]: Application started
+2026-12-13T13:16:52.831Z [[31merror[39m]: Database connection failed
+2026-12-13T13:16:53.892Z [[32minfo[39m]: Application started
+2026-12-13T13:16:53.894Z [[31merror[39m]: Database connection failed
+2026-12-13T13:18:15.266Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-13T13:18:16.274Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-13T13:18:17.409Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-13T13:18:17.410Z [[32minfo[39m]: All migration messages sent for GCP
+2026-12-13T13:21:56.621Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-13T13:21:56.628Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-13T13:21:56.630Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-13T13:21:57.632Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-13T13:21:57.635Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-13T13:21:57.636Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-13T13:21:58.770Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-13T13:21:58.770Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-13T13:21:58.775Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-13T13:21:58.776Z [[32minfo[39m]: All migration messages sent for GCP

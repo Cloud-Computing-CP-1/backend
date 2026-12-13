@@ -135,3 +135,16 @@ export const update_status = async (
 
     return result.rows[0];
 };
+
+
+export const fetch_All_project = async(provider_name: string) => {
+    try {
+        const result = await pool.query(
+            `SELECT id FROM projects where Cloud_provider = $1`, [provider_name]
+        )
+        return result.rows
+    } catch (error) {
+        console.log(error)
+        throw new Error("Database is not Availble")
+    }
+}

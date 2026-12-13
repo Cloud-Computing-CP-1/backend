@@ -134,7 +134,7 @@ export const webhook = async (req: Request, res: Response) => {
         };
         await sqs.send(
             new SendMessageCommand({
-                QueueUrl: process.env.AWS_QUEUE_URI!,
+                QueueUrl: process.env.AWS_QUEUE_URI_2!,
                 MessageBody: JSON.stringify(message)
             })
         )
