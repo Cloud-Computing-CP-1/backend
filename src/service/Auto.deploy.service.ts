@@ -12,15 +12,15 @@ export class Auto_Deploy {
 
     static async Porcess_data_Deploye(payload: BuildMessage) {
 
-        console.log("Processing:", payload.fullName);
+        console.log("Processing for Auto_Dpeloyment:", payload.fullName);
 
         const project =
-            await get_Projet_id_from_repo_id(payload.repoId);
+        await get_Projet_id_from_repo_id(payload.repoId);
         const projectId = project.id;
-        await update_status(projectId, "DEPLOYING")
         if (!projectId) {
             throw new Error("Project not found");
         }
+        await update_status(projectId, "DEPLOYING")
 
         const imageBuildStartTime = new Date();
 

@@ -9,6 +9,7 @@ import { GCPComputeService } from "./GCPComputeService.js";
 import { DockerHubSyncService } from "./DockerHubSyncService.js";
 import { validateGcpCredentials } from "./gcpClient.js";
 import { get__Project_name } from "../../model/users.projects.js";
+import { logger } from "../../logger/Migration_logger.js";
 
 export class GCPDeploymentService {
     private cloudRunService = new CloudRunService();
@@ -165,6 +166,7 @@ export class GCPDeploymentService {
     }
 
     async update(input: Deployment_update_Input): Promise<Deployment_updateResult> {
+        logger.info("Starting application deployment.");
         const credCheck = validateGcpCredentials();
         if (!credCheck.valid) {
             throw new Error(credCheck.message);

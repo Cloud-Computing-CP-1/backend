@@ -8,13 +8,13 @@ import { WithRetry } from "../Statergy/WithRetry.js";
 import { Clud_Provider_Factory_ } from "./Cloud_Provider/factory/CloudProviderFactory.js";
 export class Auto_Deploy {
     static async Porcess_data_Deploye(payload) {
-        console.log("Processing:", payload.fullName);
+        console.log("Processing for Auto_Dpeloyment:", payload.fullName);
         const project = await get_Projet_id_from_repo_id(payload.repoId);
         const projectId = project.id;
-        await update_status(projectId, "DEPLOYING");
         if (!projectId) {
             throw new Error("Project not found");
         }
+        await update_status(projectId, "DEPLOYING");
         const imageBuildStartTime = new Date();
         const data = await WithRetry(async () => {
             const response = await api.post("/api/builds", {

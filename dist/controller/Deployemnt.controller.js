@@ -1,10 +1,11 @@
 import {} from "express";
 import { ErrorMessage, SucessMessage } from "../utils/Response.js";
-import { getCurrentimageRuning_, getProjectEnv, update_url } from "../model/users.projects.js";
+import { getCurrentimageRuning_, getProjectEnv, update_status } from "../model/users.projects.js";
 import { getAllCloude_Provider } from "../model/admin.provider.js";
 import { Clud_Provider_Factory_ } from "../service/Cloud_Provider/factory/CloudProviderFactory.js";
 import { CreateDeploymentInstance, get_all_deployment_instace } from "../model/user.deployment.js";
 import { create_deployment_history, get_deployment_history_by_project, get_deployment_history_get_all, Update_deployement_history } from "../model/project.history.js";
+import { Update_Deployment_details_ } from "../helper_fn/update_deployment.js";
 export const DeployAppliation = async (req, res) => {
     try {
         const project_id = req.params?.id;
@@ -27,35 +28,18 @@ export const DeployAppliation = async (req, res) => {
             env: deploymentEnv,
             contariner_port
         };
+        if (Number.isFinite(Number(project_id))) {
+            await update_status(Number(project_id), "DEPLOYING");
+        }
         const result = await statergy.deploy(deploymentInput);
-        const { status, deploymentUrl, hostname, providerResourceId, providerMetadata } = result;
-        const isGcp = providername.toUpperCase() === "GCP";
-        const region = isGcp
-            ? (process.env.GCP_REGION || "asia-south1")
-            : process.env.AWS_REGION;
-        const provider_service = isGcp ? "CLOUD_RUN" : "ECS_FARGATE";
-        const deploymentData = {
-            project_id: deploymentInput.project_id,
-            image_id: image_id,
-            cloud_provider: providername,
-            region,
-            provider_service,
-            status,
-            hostname: hostname ?? null,
-            deployment_url: deploymentUrl ?? null,
-            provider_resource_id: providerResourceId ?? null,
-            provider_metadata: providerMetadata ?? {}
-        };
-        const deployment_instance_id = await CreateDeploymentInstance(deploymentData);
-        const resourceIdentifier = isGcp
-            ? (providerMetadata?.cloudRunService || providerResourceId || "CLOUD_RUN")
-            : (providerMetadata?.taskDefinition || "");
-        await create_deployment_history(deployment_instance_id, project_id, image_id, providername, resourceIdentifier);
-        await Update_deployement_history(deployment_instance_id, resourceIdentifier);
-        await update_url(project_id, deploymentUrl, "RUNNING", providername);
+        // helper function that help to update the deployment details
+        await Update_Deployment_details_(result, providername, deploymentInput, image_id, project_id);
         return SucessMessage(res, 200, "Appliation Deployed Succesfully", result);
     }
     catch (error) {
+        if (Number.isFinite(Number(req.params?.id))) {
+            await update_status(Number(req.params.id), "FAILED").catch(() => { });
+        }
         console.error("Deployment failed:", error);
         return ErrorMessage(res, 500, error instanceof Error ? error.message : "Service is Unavailable");
     }

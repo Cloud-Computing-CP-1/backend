@@ -18,3 +18,324 @@
 2026-12-13T13:21:58.770Z [[32minfo[39m]: Deployment Sucessfully
 2026-12-13T13:21:58.775Z [[32minfo[39m]: Migration message sent: Project ID 1
 2026-12-13T13:21:58.776Z [[32minfo[39m]: All migration messages sent for GCP
+2026-12-14T11:03:19.705Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T11:03:19.727Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T11:03:19.736Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T11:03:19.777Z [[32minfo[39m]: This project is  deplpoyed Before on this Cloud
+2026-12-14T11:03:19.787Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T11:03:19.836Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T11:03:19.857Z [[32minfo[39m]: This project is  deplpoyed Before on this Cloud
+2026-12-14T11:03:19.859Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T11:03:20.782Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T11:03:20.786Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T11:03:20.786Z [[32minfo[39m]: All migration messages sent for GCP
+2026-12-14T11:03:20.802Z [[32minfo[39m]: This project is  deplpoyed Before on this Cloud
+2026-12-14T11:03:20.804Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T11:08:18.067Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T11:08:18.074Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T11:08:18.095Z [[32minfo[39m]: This project is  deplpoyed Before on this Cloud
+2026-12-14T11:08:18.097Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T11:08:19.066Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T11:08:19.069Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T11:08:19.087Z [[32minfo[39m]: This project is  deplpoyed Before on this Cloud
+2026-12-14T11:08:19.093Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T11:08:20.196Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T11:08:20.205Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T11:08:20.206Z [[32minfo[39m]: All migration messages sent for GCP
+2026-12-14T11:08:20.222Z [[32minfo[39m]: This project is  deplpoyed Before on this Cloud
+2026-12-14T11:08:20.224Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:25:40.333Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T12:25:40.340Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:25:40.388Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:25:40.401Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:25:40.433Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:25:41.148Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:25:41.158Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:25:41.160Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:25:41.162Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:25:41.331Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T12:25:41.334Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:25:41.381Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:25:41.420Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:25:41.432Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:25:41.923Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:25:41.934Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:25:41.934Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:25:41.936Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:25:42.432Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:25:42.438Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T12:25:42.439Z [[32minfo[39m]: All migration messages sent for AWS
+2026-12-14T12:25:42.465Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:25:42.471Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:25:42.481Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:25:42.909Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:25:42.919Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:25:42.919Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:25:42.921Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:28:54.329Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T12:28:54.335Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:28:54.359Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:28:54.366Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:28:54.382Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:28:54.951Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:28:54.960Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:28:54.961Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:28:54.962Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:28:55.341Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T12:28:55.344Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:28:55.361Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:28:55.368Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:28:55.381Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:28:55.827Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:28:55.839Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:28:55.840Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:28:55.841Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:28:56.422Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:28:56.426Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T12:28:56.427Z [[32minfo[39m]: All migration messages sent for AWS
+2026-12-14T12:28:56.447Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:28:56.456Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:28:56.467Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:28:56.942Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:28:56.947Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:28:56.947Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:28:56.948Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:36:27.055Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T12:36:27.062Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:36:27.066Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T12:36:27.089Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:36:27.096Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:36:27.109Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:36:27.606Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:36:27.616Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:36:27.617Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:36:27.619Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:36:27.686Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:36:27.702Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:36:27.708Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:36:27.715Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:36:28.068Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T12:36:28.068Z [[32minfo[39m]: All migration messages sent for AWS
+2026-12-14T12:36:28.179Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:36:28.190Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:36:28.190Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:36:28.192Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:36:28.228Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:36:28.246Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:36:28.252Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:36:28.263Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:36:28.728Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:36:28.745Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:36:28.745Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:36:28.746Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:37:15.998Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T12:37:16.004Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T12:37:16.011Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:37:16.043Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:37:16.052Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:37:16.065Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:37:16.992Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:37:16.999Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T12:37:17.000Z [[32minfo[39m]: All migration messages sent for AWS
+2026-12-14T12:37:17.026Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:37:17.026Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:37:17.027Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:37:17.072Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:37:17.091Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:37:17.099Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:37:17.109Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:37:17.592Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:37:17.609Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:37:17.611Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:37:17.612Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:37:17.658Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:37:17.680Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:37:17.691Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:37:17.707Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:37:18.311Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:37:18.326Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T12:37:18.326Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T12:37:18.327Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T12:56:51.736Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T12:56:51.743Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:56:51.747Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T12:56:51.771Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:56:51.778Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:56:51.795Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:56:52.334Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:56:52.377Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:56:52.419Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:56:52.425Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:56:52.434Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:56:52.757Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T12:56:52.758Z [[32minfo[39m]: All migration messages sent for AWS
+2026-12-14T12:56:52.896Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T12:56:52.940Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T12:56:52.981Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T12:56:52.989Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T12:56:52.994Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T12:56:53.477Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:00:52.543Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T13:00:52.553Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:00:52.580Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:00:52.587Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:00:52.601Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:00:53.151Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:00:53.206Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:00:53.207Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:00:53.207Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:00:53.532Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T13:00:53.535Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:00:53.562Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:00:53.569Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:00:53.579Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:00:54.107Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:00:54.131Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:00:54.131Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:00:54.131Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:00:54.635Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:00:54.641Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T13:00:54.642Z [[32minfo[39m]: All migration messages sent for AWS
+2026-12-14T13:00:54.666Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:00:54.676Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:00:54.682Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:00:55.310Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:00:55.350Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:00:55.350Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:00:55.351Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:01:51.823Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:01:51.874Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:01:51.896Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:01:51.928Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:01:52.444Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:01:52.469Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:01:52.476Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:01:52.488Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:01:52.582Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:01:52.615Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:01:52.616Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:01:52.616Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:01:52.988Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:01:53.013Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:01:53.021Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:01:53.023Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:01:53.030Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:01:53.042Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:01:53.043Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:01:53.043Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:01:53.602Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:01:53.632Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:01:53.633Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:01:53.634Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:06:53.281Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T13:06:53.299Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:06:53.337Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:06:53.344Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:06:53.360Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:06:53.887Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:06:53.915Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:06:53.917Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:06:53.918Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:06:54.310Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T13:06:54.317Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:06:54.357Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:06:54.363Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:06:54.377Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:06:54.858Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:06:54.888Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:06:54.889Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:06:54.890Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:06:55.424Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:06:55.428Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T13:06:55.429Z [[32minfo[39m]: All migration messages sent for AWS
+2026-12-14T13:06:55.455Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:06:55.468Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:06:55.486Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:06:55.953Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:06:55.974Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:06:55.976Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:06:55.976Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:10:08.839Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T13:10:08.847Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:10:08.854Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T13:10:08.874Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:10:08.885Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:10:08.901Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:10:09.421Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:10:09.438Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:10:09.439Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:10:09.441Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:10:09.500Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:10:09.514Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:10:09.520Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:10:09.529Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:10:10.155Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:10:10.172Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:10:10.173Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:10:10.173Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:10:10.191Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T13:10:10.191Z [[32minfo[39m]: All migration messages sent for AWS
+2026-12-14T13:10:10.346Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:10:10.373Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:10:10.380Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:10:10.388Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:10:10.908Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:10:10.925Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:10:10.926Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:10:10.926Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:12:41.774Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T13:12:41.791Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:12:41.827Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:12:41.836Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:12:41.847Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:12:42.421Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:12:42.439Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:12:42.441Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:12:42.442Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:12:42.770Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T13:12:42.780Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:12:42.866Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:12:42.875Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:12:42.885Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:12:43.370Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:12:43.406Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:12:43.407Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:12:43.408Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:12:43.893Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:12:43.900Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T13:12:43.905Z [[32minfo[39m]: All migration messages sent for AWS
+2026-12-14T13:12:43.926Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:12:43.939Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:12:43.955Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:12:44.418Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:12:44.438Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:12:44.451Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:12:44.452Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:22:24.866Z [[32minfo[39m]: Migration message sent: Project ID 1
+2026-12-14T13:22:24.874Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:22:24.897Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:22:24.904Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:22:24.920Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:22:25.870Z [[32minfo[39m]: Migration message sent: Project ID 2
+2026-12-14T13:22:26.986Z [[32minfo[39m]: Migration message sent: Project ID 3
+2026-12-14T13:22:26.987Z [[32minfo[39m]: All migration messages sent for GCP
+2026-12-14T13:22:41.546Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:22:41.561Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:22:41.562Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:22:41.562Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:22:41.646Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:22:41.659Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:22:41.663Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:22:41.668Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:22:57.618Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:22:57.629Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:22:57.629Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:22:57.629Z [[32minfo[39m]: Deployment Sucessfully
+2026-12-14T13:22:57.664Z [[32minfo[39m]: Project send for Deplomenment
+2026-12-14T13:22:57.680Z [[32minfo[39m]: Initiating cloud deployment process...
+2026-12-14T13:22:57.685Z [[32minfo[39m]: Deployment request received. Processing...
+2026-12-14T13:22:57.693Z [[32minfo[39m]: Starting application deployment.
+2026-12-14T13:23:13.524Z [[32minfo[39m]: Deployment completed successfully.
+2026-12-14T13:23:13.530Z [[32minfo[39m]: Project is running successfully on the selected cloud provider.
+2026-12-14T13:23:13.530Z [[32minfo[39m]: Application is now live and accessible.
+2026-12-14T13:23:13.531Z [[32minfo[39m]: Deployment Sucessfully

@@ -2,12 +2,14 @@ import type { Deployment_update_Input, Deployment_updateResult, DeploymentInput 
 import { ALBService } from "../AWSDeploymentService/ALBService.js"
 import { ECSService } from "../AWSDeploymentService/ECSService.js"
 import { get__Project_name } from "../../model/users.projects.js";
+import { logger } from "../../logger/Migration_logger.js";
 
 export class AWSDeploymentService {
     private ecsService = new ECSService()
     private albService = new ALBService()
 
     async deploy(input: DeploymentInput) {
+        logger.info("Starting application deployment.");
         const taskDefinition = await this.ecsService.registerTaskDefinition(input);
         const targetGroup =
             await this.albService.createTargetGroup(
@@ -30,9 +32,10 @@ export class AWSDeploymentService {
             hostname,
         };
     }
-    async update(input: Deployment_update_Input):Promise<Deployment_updateResult> {
+    async update(input: Deployment_update_Input): Promise<Deployment_updateResult> {
+        logger.info("Starting application deployment.");
         const taskDefinition = await this.ecsService.registerTaskDefinition(input);
-        const {serviceArn} = await this.ecsService.updateService(input.ServiceName, taskDefinition)
+        const { serviceArn } = await this.ecsService.updateService(input.ServiceName, taskDefinition)
         return { taskDefinition, serviceArn };
     }
 }

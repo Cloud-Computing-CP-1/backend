@@ -27,10 +27,24 @@ export const get_deployment_history_get_all = async () => {
             dih.*,
             di.image_uri,
             di.image_tags,
-            di.image_digest
+            di.image_digest,
+            COALESCE(
+                to_jsonb(dih)->>'created_at',
+                inst.created_at::text,
+                inst.updated_at::text,
+                di.build_completed_at::text,
+                di.created_at::text
+            ) AS created_at,
+            COALESCE(
+                to_jsonb(dih)->>'updated_at',
+                inst.updated_at::text,
+                inst.created_at::text
+            ) AS updated_at
         FROM deployment_instence_history dih
         JOIN deployed_image di
             ON dih.image_id = di.id
+        LEFT JOIN deployment_instances inst
+            ON dih.deployment_instance_id = inst.id
         ORDER BY dih.id DESC
     `);
     return result.rows;
@@ -41,10 +55,24 @@ export const get_deployment_history_by_project = async (projectId) => {
             dih.*,
             di.image_uri,
             di.image_tags,
-            di.image_digest
+            di.image_digest,
+            COALESCE(
+                to_jsonb(dih)->>'created_at',
+                inst.created_at::text,
+                inst.updated_at::text,
+                di.build_completed_at::text,
+                di.created_at::text
+            ) AS created_at,
+            COALESCE(
+                to_jsonb(dih)->>'updated_at',
+                inst.updated_at::text,
+                inst.created_at::text
+            ) AS updated_at
          FROM deployment_instence_history dih
          JOIN deployed_image di
             ON dih.image_id = di.id
+         LEFT JOIN deployment_instances inst
+            ON dih.deployment_instance_id = inst.id
          WHERE dih.project_id = $1
          ORDER BY dih.id DESC
         `, [pid]);

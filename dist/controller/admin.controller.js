@@ -20,19 +20,19 @@ export const is_stop_start_Providers = async (req, res) => {
         const all_data_About_Provider = await find_One_Provider_data(id);
         if (all_data_About_Provider?.provider_name == "AWS" && !isenable) {
             const result = await Heath_Check_Of_Cloud(Provider_Name.AWS);
-            if (result.status == "HEALTHY") {
+            if (result.status != "HEALTHY") {
                 return ErrorMessage(res, 503, `Cloud provider is ${result.status} No need to Off`);
             }
             else {
                 // migreation Script
-                await migration_backGroundJob.Data_pull_and_Pushing(all_data_About_Provider?.provider_name);
                 const update_Provider = await stop_Provider_db(id, isenable);
+                await migration_backGroundJob.Data_pull_and_Pushing(all_data_About_Provider?.provider_name);
                 return SucessMessage(res, 200, "provider upadte Sucesfully", update_Provider);
             }
         }
         else if (all_data_About_Provider?.provider_name == "GCP" && !isenable) {
             const result = await Heath_Check_Of_Cloud(Provider_Name.GCP);
-            if (result.status != "HEALTHY") {
+            if (result.status == "HEALTHY") {
                 return ErrorMessage(res, 504, `Cloud provider is ${result.status} No need to Off`);
             }
             else {
